@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/ui/static/demo.css">
+</head>
+<body>
+  <script>
+    window.__INITIAL_STATE__ = {{ initial_state_json | safe }};
+  </script>
+
+  <main class="demo-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Kazakh-first Legal RAG</p>
+        <h1>Құқықтық құжаттармен grounded demo</h1>
+        <p class="hero-text">
+          өз сұрақтарыңа жауап алыңдар , конституция бойынша
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">FastAPI</span>
+        <span class="badge">Qdrant</span>
+        <span class="badge">Ollama</span>
+        <span class="badge">Local-first</span>
+      </div>
+    </header>
+
+    <section class="main-grid">
+      <section class="panel ask-panel">
+        <div class="panel-head">
+          <h2>Сұрақ-жауап</h2>
+          <label class="toggle">
+            <input id="debug-toggle" type="checkbox">
+            <span>Technical details</span>
+          </label>
+        </div>
+
+        <form id="ask-form" class="stacked-form">
+          <label for="question-input">Сұрағыңыз</label>
+          <textarea
+            id="question-input"
+            name="question"
+            rows="7"
+            placeholder="Мысалы: 7-бап пен 19-баптың байланысы қандай?"
+            required
+          ></textarea>
+          <button id="ask-submit" type="submit">Сұрақ қою</button>
+        </form>
+
+        <div id="ask-status" class="status-line" aria-live="polite"></div>
+
+        <article id="answer-card" class="answer-card is-hidden">
+          <div class="answer-head">
+            <h3>Жауап</h3>
+            <span id="answer-request-id" class="muted"></span>
+          </div>
+          <pre id="answer-text" class="answer-text"></pre>
+          <div class="answer-meta">
+            <div>
+              <h4>Sources</h4>
+              <ul id="answer-sources" class="meta-list"></ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel documents-panel">
+        <div class="panel-head">
+          <h2>Documents Registry</h2>
+          <button id="refresh-documents" class="ghost-button" type="button">Refresh</button>
+        </div>
+
+        <form id="upload-form" class="stacked-form upload-form">
+          <label for="file-input">Құжат файлы</label>
+          <input id="file-input" name="file" type="file" accept=".txt,.md,.pdf" required>
+
+          <label for="title-input">Title</label>
+          <input id="title-input" name="title" type="text" placeholder="Optional title">
+
+          <label for="source-type-input">Source type</label>
+          <select id="source-type-input" name="source_type">
+            <option value="">Auto-detect</option>
+            <option value="law">law</option>
+            <option value="faq">faq</option>
+            <option value="policy">policy</option>
+            <option value="manual">manual</option>
+            <option value="press_release">press_release</option>
+          </select>
+
+          <button id="upload-submit" type="submit">Құжатты жүктеу</button>
+        </form>
+
+        <div id="upload-status" class="status-line" aria-live="polite"></div>
+
+        <div class="documents-area">
+          <div class="documents-header">
+            <span>Document</span>
+            <span>Status</span>
+            <span>Actions</span>
+          </div>
+          <div id="documents-list" class="documents-list"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="debug-panel" class="panel debug-panel is-hidden">
+      <div class="panel-head">
+        <h2>Retrieval / Evidence</h2>
+        <span id="debug-state-badge" class="badge muted-badge">Debug off</span>
+      </div>
+
+      <div id="debug-empty" class="empty-state">
+        Technical details will appear here after a question is asked.
+      </div>
+
+      <div id="debug-content" class="debug-content is-hidden">
+        <div class="debug-grid">
+          <div class="debug-card">
+            <h3>Routing</h3>
+            <dl class="debug-list">
+              <div><dt>Language</dt><dd id="debug-language"></dd></div>
+              <div><dt>Intent</dt><dd id="debug-intent"></dd></div>
+              <div><dt>Strategy</dt><dd id="debug-strategy"></dd></div>
+              <div><dt>Evidence</dt><dd id="debug-evidence-status"></dd></div>
+              <div><dt>Model</dt><dd id="debug-model"></dd></div>
+            </dl>
+          </div>
+          <div class="debug-card">
+            <h3>Article Hits</h3>
+            <dl class="debug-list">
+              <div><dt>Extracted</dt><dd id="debug-extracted-articles"></dd></div>
+              <div><dt>Matched</dt><dd id="debug-matched-articles"></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="debug-columns">
+          <section class="debug-card">
+            <h3>Parent Chunks</h3>
+            <div id="debug-parent-chunks" class="chunk-list"></div>
+          </section>
+          <section class="debug-card">
+            <h3>Leaf Chunks</h3>
+            <div id="debug-leaf-chunks" class="chunk-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/ui/static/demo.js" defer></script>
+</body>
+</html>

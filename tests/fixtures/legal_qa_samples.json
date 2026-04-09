@@ -1,0 +1,30 @@
+{
+  "factual": [
+    {
+      "question": "мемлекеттік тіл қандай?",
+      "expected_articles": [9]
+    }
+  ],
+  "structural": [
+    {
+      "question": "3 бап не туралы?",
+      "expected_articles": [3]
+    },
+    {
+      "question": "қай бапта мемлекеттік тіл туралы айтылған?",
+      "expected_articles": [9]
+    }
+  ],
+  "compare": [
+    {
+      "question": "9-бап пен 23-бапты салыстыр",
+      "expected_articles": [9, 23]
+    }
+  ],
+  "multi_hop": [
+    {
+      "question": "егер мемлекеттік тіл қазақ тілі болса, неге орыс тілі де ресми қолданылады?",
+      "expected_articles": [9]
+    }
+  ]
+}
